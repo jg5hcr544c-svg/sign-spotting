@@ -10,15 +10,20 @@ Most OSCE apps teach you how to do a station. Sign Spotting tracks which signs y
 - Atlas of 143 signs across 13 medical specialties, mapped to the GMC MLA content map.
 - Core list of signs for finals readiness.
 - Technique, what you will find, how to present it and a viva question for each sign.
-- Animated demonstrations for selected signs and synthesised sound aids for auscultation, with links to recordings of real patients.
+- Animated demonstrations for selected signs and synthesised sound aids for auscultation and percussion, with links to recordings of real patients. The sounds are approximations built from published descriptions, not recordings.
 - Optional "Find my weak signs" check, and a before and after questionnaire.
 - XP, levels, achievements, a Sign of the Day and a fun fact of the day.
+- Light, dark or automatic display, set in About.
+- Export your logbook as a CSV file to keep a backup or share with a supervisor.
+- Optional short feedback form that appears after a few weeks of use.
 
 ## Using it
 
-Open the site in your phone browser. On iPhone use Share, then Add to Home Screen. On Android use the browser menu, then Add to Home screen.
+Open the site in your phone browser. Installing it to your home screen lets it work offline. On iPhone use Share, then Add to Home Screen. On Android use the browser menu, then Add to Home screen.
 
-Your progress is stored only in your own browser on your own device. Nothing is uploaded. Clearing your browser data will clear your logbook.
+Your progress is stored only in your own browser on your own device. Nothing is uploaded. Clearing your browser data will clear your logbook, so export a copy now and then.
+
+**Feedback.** Sending feedback opens your own email app with a pre-filled message to drayazm3@gmail.com. You press send yourself. It contains only your ratings, your typed comments and totals such as the number of signs logged, never your notes, supervisor names or any patient information.
 
 ## Important
 
@@ -35,4 +40,4 @@ Dr Ayaz Mehmood, Clinical Teaching Fellow, Luton and Dunstable University Hospit
 
 ## Technical
 
-A single self-contained `index.html` file with no dependencies. It works offline once loaded.
+The app is a single self-contained `index.html` with no dependencies. Upload it with `manifest.json`, `sw.js` and the three `icon-*.png` files to the same folder for installation and offline use.
