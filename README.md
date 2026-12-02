@@ -1,1 +1,38 @@
-# sign-spotting
+# Sign Spotting
+
+A sign-spotting logbook for final-year medical students. Take it onto the ward, log the clinical signs you see, and build familiarity and confidence for finals OSCEs and internal medicine.
+
+Most OSCE apps teach you how to do a station. Sign Spotting tracks which signs you have actually seen, and which you have not.
+
+## What it does
+
+- Log a sign in a few taps, with how you met it (real patient, peer or simulation, video) and how confident you felt.
+- Atlas of 143 signs across 13 medical specialties, mapped to the GMC MLA content map.
+- Core list of signs for finals readiness.
+- Technique, what you will find, how to present it and a viva question for each sign.
+- Animated demonstrations for selected signs and synthesised sound aids for auscultation, with links to recordings of real patients.
+- Optional "Find my weak signs" check, and a before and after questionnaire.
+- XP, levels, achievements, a Sign of the Day and a fun fact of the day.
+
+## Using it
+
+Open the site in your phone browser. On iPhone use Share, then Add to Home Screen. On Android use the browser menu, then Add to Home screen.
+
+Your progress is stored only in your own browser on your own device. Nothing is uploaded. Clearing your browser data will clear your logbook.
+
+## Important
+
+- **Educational use only.** This is not a clinical decision tool and does not replace teaching, local guidelines or supervision.
+- **No patient information.** Never record anything that could identify a patient. The note field is for your own learning only.
+- **Not endorsed.** It is not an official product of the GMC, UCL, the NHS or any trust or university. No logos are used.
+- **Content review.** Clinical content, quiz answers, fun facts and sounds should be checked by a qualified clinician before you rely on them. Please report errors.
+- **Sounds and animations** are teaching approximations, not recordings or footage of real patients.
+- Written with AI assistance. Details are on the About page in the app.
+
+## Created by
+
+Dr Ayaz Mehmood, Clinical Teaching Fellow, Luton and Dunstable University Hospital.
+
+## Technical
+
+A single self-contained `index.html` file with no dependencies. It works offline once loaded.
