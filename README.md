@@ -31,14 +31,16 @@ Your progress is stored only in your own browser on your own device. Your logboo
 
 - **Educational use only.** This is not a clinical decision tool and does not replace teaching, local guidelines or supervision.
 - **No patient information.** Never record anything that could identify a patient. The note field is for your own learning only.
-- **Not endorsed.** It is not an official product of the GMC, UCL, the NHS or any trust or university. No logos are used.
+- **Not endorsed.** It is not an official product of the GMC, the NHS or any trust, hospital or university. No logos are used.
 - **Content review.** Clinical content, quiz answers, fun facts and sounds should be checked by a qualified clinician before you rely on them. Please report errors.
 - **Sounds and animations** are teaching approximations, not recordings or footage of real patients.
 - Written with AI assistance. Details are on the About page in the app.
 
 ## Created by
 
-Dr Ayaz Mehmood, Clinical Teaching Fellow, Luton and Dunstable University Hospital.
+Dr Ayaz Mehmood, doctor and medical educator.
+
+© 2026 Dr Ayaz Mehmood. All rights reserved. Sign Spotter™. No part of this app, its code, text or illustrations may be copied, reused or redistributed without written permission.
 
 ## Technical
 
