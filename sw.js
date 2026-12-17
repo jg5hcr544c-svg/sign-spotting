@@ -2,7 +2,7 @@
    - Pages: network first (so updates arrive quickly), falling back to the saved copy when offline.
    - Other same-origin files: served from the saved copy straight away, refreshed in the background.
    Bump VERSION whenever you deploy a new index.html so old copies are cleared. */
-var VERSION = "ss-3.1-25";
+var VERSION = "ss-3.1-26";
 var CORE = ["./", "index.html", "config.js", "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", function (e) {
