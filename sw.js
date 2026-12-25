@@ -1,5 +1,6 @@
 /* Sign Spotter service worker: makes the app open and work offline on the ward.
-   - Pages: network first (so updates arrive quickly), falling back to the saved copy when offline.
+   - Pages: network first (so updates arrive quickly), falling back to the saved copy when offline
+     or when the page has not fully arrived within 4 seconds.
    - Other same-origin files: served from the saved copy straight away, refreshed in the background.
    Bump VERSION whenever you deploy a new index.html so old copies are cleared. */
 var VERSION = "ss-3.1-95";
@@ -48,12 +49,20 @@ self.addEventListener("fetch", function (e) {
   if (r.mode === "navigate") {
     // Only the app itself is kept for offline use, so the admin page or an error page can never replace it
     if (!/\/(index\.html)?$/.test(url.pathname)) return;
-    e.respondWith(
-      Promise.race([fetch(r), timeout(4000)]).then(function (res) {
-        if (res.ok) { var copy = res.clone(); caches.open(VERSION).then(function (c) { c.put("index.html", copy); }); }
+    // Wait for the whole page, not just its first bytes: ward Wi-Fi often connects and then stalls
+    var net = fetch(r), fresh = net.then(function (res) {
+      if (!res.ok) return res;
+      var copy = res.clone();
+      return res.clone().arrayBuffer().then(function () {
+        e.waitUntil(caches.open(VERSION).then(function (c) { return c.put("index.html", copy); }).catch(function () {}));
         return res;
-      }).catch(function () {
-        return caches.match("index.html").then(function (m) { return m || caches.match("./"); });
+      });
+    });
+    e.waitUntil(fresh.catch(function () {})); // a slow update still finishes, ready for next time
+    e.respondWith(
+      caches.match("index.html").then(function (m) { return m || caches.match("./"); }).then(function (saved) {
+        if (!saved) return net; // nothing saved yet, so show the page as it arrives
+        return Promise.race([fresh, timeout(4000)]).catch(function () { return saved; });
       })
     );
     return;
