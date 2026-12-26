@@ -23,7 +23,7 @@ Most OSCE apps teach you how to do a station. Sign Spotting tracks which signs y
 
 Open the site in your phone browser. Installing it to your home screen lets it work offline. On iPhone use Share, then Add to Home Screen. On Android use the browser menu, then Add to Home screen.
 
-Your progress is stored only in your own browser on your own device. Your logbook is never uploaded. You can choose to share anonymous usage data, such as which signs are opened, to help improve the app; this is off unless you turn it on. Clearing your browser data will clear your logbook, so export a copy now and then.
+Your progress is stored only in your own browser on your own device. Your logbook is never uploaded. You can choose to share usage data under a random ID, such as which signs are opened, to help improve the app; this is off unless you turn it on. Clearing your browser data will clear your logbook, so export a copy now and then.
 
 **Feedback.** Sending feedback opens your own email app with a pre-filled message to drayazm3@gmail.com. You press send yourself. It contains only your ratings, your typed comments and totals such as the number of signs logged, never your notes, supervisor names or any patient information.
 
