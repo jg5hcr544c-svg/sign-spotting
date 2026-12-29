@@ -13,7 +13,7 @@ module.exports = ({ test, open, saved, assert, DAY }) => {
   });
   test("full storage: a sign-off that can't be saved isn't shown as done", async () => {
     const t = await open({ "signlog-v1": saved({ logs: [D0.logs[1], { s: "w1s0", c: 3, x: "p", t: now - DAY, note: "", sup: "", id: "x" }] }) }); await t.fill();
-    await t.p.evaluate(() => { S.tab = "sgn"; render(); }); await t.tap("sgstart"); await t.tap("sgsel"); await t.tap("sgdoc"); await t.tap("sgtick"); await t.p.fill("#sgsn", "Dr New"); await t.p.fill("#sggmc", "1234567"); await t.tap("sgconfirm");
+    await t.p.evaluate(() => { S.tab = "sgn"; render(); }); await t.tap("sgstart"); await t.tap("sgsel"); await t.tap("sgdoc"); await t.tap("sgtick"); await t.p.fill("#sgsn", "Dr New"); await t.p.fill("#sggmc", "7012345"); await t.tap("sgconfirm");
     assert.equal(await t.p.evaluate(() => S.sg.ph), "doc"); assert.match(await t.toast(), /out of storage|Private/); assert.equal(await t.p.evaluate(() => D.logs.some(l => l.vf)), false);
     await t.p.evaluate(() => localStorage.removeItem("fill0")); await t.tap("sgconfirm"); assert.equal((await t.disk()).logs.filter(l => l.vf).length, 1); await t.close();
   });

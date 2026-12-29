@@ -18,6 +18,7 @@ function serve() {
     if (!f.startsWith(ROOT) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); }
     let b = fs.readFileSync(f);
     if (u === "/index.html") b = Buffer.from(b.toString().replace("</head>", '<meta name="release" content="' + ctl.release + '"></head>'));
+    if (u === "/config.js" && ctl.sharing) b = Buffer.from('window.ANALYTICS_URL="https://collector.test/"'); /* a made-up address, blocked below */
     const z = zlib.gzipSync(b, { level: 1 });
     const head = { "content-type": TYPES[path.extname(f)] || "text/plain", "content-encoding": "gzip", "content-length": z.length, "cache-control": "no-cache" };
     if (u === "/index.html" && ctl.wifi === "stalled") { s.writeHead(200, head); s.write(z.subarray(0, 60000)); return; }
@@ -36,7 +37,7 @@ const saved = x => Object.assign({ logs: [], goal: 10, intro: true, bonus: 0, qd
   async function open(store, o) {
     o = o || {};
     const ctl = await serve(), c = await browser.newContext(Object.assign({}, devices["iPhone 13"], { deviceScaleFactor: o.scale || 1, serviceWorkers: o.offline ? "allow" : "block", acceptDownloads: true }));
-    const posts = [], errors = [];
+    ctl.sharing = o.sharing; const posts = [], errors = [];
     if (!o.offline) await c.route(u => u.hostname !== "localhost", r => { if (r.request().method() === "POST") { posts.push(r.request().postData()); return r.fulfill({ body: "ok" }); } return r.abort(); });
     await c.addInitScript(s => { if (!sessionStorage.seeded) { sessionStorage.seeded = 1; for (const k in s) localStorage.setItem(k, s[k]); } },
       Object.fromEntries(Object.entries(store || {}).map(([k, v]) => [k, typeof v === "string" ? v : JSON.stringify(v)])));

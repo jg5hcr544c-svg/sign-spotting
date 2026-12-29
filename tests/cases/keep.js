@@ -27,9 +27,9 @@ module.exports = ({ test, open, saved, assert, DAY }) => {
   });
   test("restore replaces the logbook and can be undone", async () => {
     const t = await open({ "signlog-v1": saved({ logs: [{ s: "w1s0", c: 3, x: "p", t: now, note: "", sup: "" }] }) });
-    await t.p.evaluate(v => { S.bk = true; render(); document.getElementById("rst").value = v; }, JSON.stringify(saved({ name: "Old", logs: [{ s: "w2s0", c: 3, x: "p", t: now - DAY }, { s: "w2s1", c: 3, x: "p", t: now - DAY + 1 }] })));
+    await t.p.evaluate(v => { S.bk = true; S.bko = { p: 1 }; render(); document.getElementById("rst").value = v; }, JSON.stringify(saved({ name: "Old", logs: [{ s: "w2s0", c: 3, x: "p", t: now - DAY }, { s: "w2s1", c: 3, x: "p", t: now - DAY + 1 }] })));
     await t.tap("bkrestore"); let D = await t.disk(); assert.deepEqual([D.logs.length, D.name], [2, "Old"]);
-    await t.p.evaluate(() => { S.bk = true; render(); }); await t.tap("bkundo"); D = await t.disk(); assert.deepEqual([D.logs.length, D.logs[0].s], [1, "w1s0"]); await t.close();
+    await t.p.evaluate(() => { S.bk = true; S.bko = { p: 1 }; render(); }); await t.tap("bkundo"); D = await t.disk(); assert.deepEqual([D.logs.length, D.logs[0].s], [1, "w1s0"]); await t.close();
   });
   test("damaged data: plain logs are rescued and a copy kept", async () => {
     const raw = JSON.stringify(saved({ logs: [{ s: "w1s0", c: 2, x: "p", t: now - DAY, note: 'say "ah" {x}', sup: "" }, { s: "w2s0", c: 5, x: "s", t: now, note: "", sup: "" }] })).slice(0, -30);
