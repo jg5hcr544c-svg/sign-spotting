@@ -4141,7 +4141,9 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
     if (up) { up.className = 'mkn'; up.innerHTML = '<span><b>Next in ' + esc(SB(g.ward).name) + '</b><small>' + esc(BYID[up.dataset.id].n) + '</small></span>' + I.chev; w.appendChild(up); }
     pg.after(w);
   }
-  var _r = render; render = function () { var o = _r.apply(this, arguments); try { rows(); } catch (e) { console.error(e); } return o; };
+  /* the older friend and teacher screens, laid out like the setter's */
+  function teach() { var t = document.querySelector('.tyov .tysteps3'); t && t.classList.add('tyst0'); }
+  var _r = render; render = function () { var o = _r.apply(this, arguments); try { rows(); teach(); } catch (e) { console.error(e); } return o; };
 
   var N = ':not(#_)'.repeat(10), K = 'html[data-theme=dark] ', st = document.createElement('style'), ln = '#dfe3e6';
   st.textContent =
@@ -4167,7 +4169,10 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
     '.fximg{display:block;width:100%;aspect-ratio:4/3;border-radius:14px;background:#eaf4fb;margin:4px 0 12px}.fxp .gssnd' + N + '{border:0!important;box-shadow:none!important;background:none!important;padding:0!important;margin:0 0 10px!important}' +
     /* set-up */
     '#obx .occ' + N + '{grid-template-columns:repeat(3,1fr)}#obx .occ span svg{width:24px;height:24px}#obx .occol{display:flex;flex-direction:column;gap:8px;text-align:center}#obx .occol>span{font-size:13px;font-weight:700;line-height:1.2}#obx .occol .ocx' + N + '{padding:6px 2px;width:100%}#obx .onml{display:block;margin:20px 0 8px;font-weight:700;font-size:16px}#obx .onml small{display:block;font-weight:400;font-size:14px;margin-top:2px}#obx .opic svg{width:26px;height:26px;display:block}' +
-    '#app .tyqrn:not(.tyqr1)' + N + '{border:0!important;background:none!important;padding:14px 2px!important;text-align:left}#app .unhunt .unt small' + N + '{font-weight:400!important}' +
+    /* stations with a friend or a teacher: headings on the page, not in outlined boxes */
+    '.tyov .tysteps3.tyst0' + N + '{border:0!important;background:none!important;box-shadow:none!important;padding:0 2px!important}.tyst0 .tys3+.tys3' + N + '{border-top:1px solid ' + ln + '!important}' +
+    '#app .tyqrn:not(.tyqr1)' + N + '{border:0!important;background:none!important;padding:14px 2px!important;text-align:left}#app .unhunt .unt small' + N + '{font-weight:400!important}.tyov .tytips' + N + ',.tyov .tycard:has(>#spdq)' + N + ',.tyov .tycard:has(#spdq)' + N + '{border:0!important;background:none!important;box-shadow:none!important;padding:0 2px!important}' +
+    '.tyov .spstep' + N + '{border:0!important;background:none!important;box-shadow:none!important;padding:6px 0 4px!important}.tyov .spstep b' + N + '{font-size:23px!important;line-height:1.2!important}.tyov .spstep small' + N + '{font-size:16px!important;line-height:1.45!important}' +
     K + ':is(.mk b,.mkr>summary,.mkn,.r3four li,.tygh)' + N + '{color:#eef4f9}' + K + ':is(.mkh,.mkr>summary small,.mkn small)' + N + '{color:#a9bdcc}' + K + ':is(.mkr,.mkn,.r3four li,#app .tyme .tyact,.tyst0 .tys3+.tys3)' + N + '{border-color:#2b3f4b!important}' + K + '.r3four li::before{border-color:#eef4f9}' + K + '.unline.unw span' + N + '{color:#ffc27a}' + K + '#app .tyme .tymin' + N + '{color:#a9bdcc!important}' + K + ':is(.tyqr1 span,.tyov .pfbb)' + N + '{color:#7cc0ff!important}';
   document.head.appendChild(st); render();
   /* Later for the one safety line on Home: pauses the backup reminder, the home screen reminder, or both */
