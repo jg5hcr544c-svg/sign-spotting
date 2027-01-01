@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-labelledby="title desc"><title id="title">Dysmetria (heel–shin)</title><desc id="desc">Top-down view of a patient supported on a couch. The heel of the bent leg is beside the opposite shin; a deviating path contrasts with the intended straight path down the shin.</desc><rect width="400" height="300" fill="#eaf4fb"/><defs>
+<marker id="rb" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5 0 7Z" fill="#bd4352"/></marker>
+<marker id="bb" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse"><path d="M0 0L7 3.5 0 7Z" fill="#1462c6"/></marker>
+</defs><rect x="28" y="23" width="344" height="254" rx="20" fill="#b5cde2" stroke="#8caac3" stroke-width="3"/><rect x="38" y="31" width="324" height="235" rx="18" fill="#f8fbff" stroke="#dce9f4" stroke-width="2"/><g stroke="#14305c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<!-- proximal thighs emerge from a single pair of shorts, not disconnected limbs -->
+<path d="M47 57Q77 47 111 60L145 68 142 112 92 124 105 178 149 190 139 236Q89 247 47 226Z" fill="#6d91bf"/>
+<path d="M104 64C136 67 161 70 183 76Q196 78 209 76C238 73 269 80 301 83L312 105C278 107 247 106 219 103Q199 102 185 107C158 116 129 117 104 112Z" fill="#e9b890"/>
+<path d="M299 83C310 83 316 78 321 68Q326 60 333 64Q339 68 335 77L344 87Q350 95 344 102Q339 106 333 102L327 111Q320 116 311 110L300 105Z" fill="#e9b890"/>
+<path d="M143 190C158 197 173 193 182 177Q189 162 189 148Q188 137 195 126L207 119 222 130Q220 160 213 184Q205 214 183 228Q160 241 136 233Z" fill="#e9b890"/>
+<path d="M195 126Q187 115 192 106Q198 97 210 99L226 104 247 105Q254 107 254 114Q254 120 246 122L230 123Q224 128 222 136L211 141Q199 139 195 126Z" fill="#e9b890"/>
+<path d="M95 115Q86 149 98 181M111 60L104 112M105 178L136 233" fill="none" stroke="#42648a" stroke-width="2"/>
+<path d="M183 84Q191 89 188 99M303 91V100M329 80L339 89M326 85L335 95M173 213Q180 207 184 199M211 115Q218 118 220 124M245 108L251 111" fill="none" stroke="#b68161" stroke-width="2"/>
+</g><path d="M174 88L285 91" fill="none" stroke="#1462c6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/><path d="M204 119Q239 114 254 143L287 157" fill="none" stroke="#bd4352" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#rb)"/><ellipse cx="204" cy="119" rx="6" ry="6" fill="#bd4352" stroke="#bd4352" stroke-width="0" /></svg>
